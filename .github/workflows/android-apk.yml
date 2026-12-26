@@ -14,12 +14,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Extract project
+        run: unzip -o Orbit_Launcher_Seventeen_Source.zip -d .
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
 
       - uses: android-actions/setup-android@v3
+
+      - name: Install SDK
+        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - uses: gradle/actions/setup-gradle@v4
         with:
@@ -28,7 +34,8 @@ jobs:
       - name: Build APK
         run: gradle --no-daemon :app:assembleDebug
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
-          name: Orbit-Launcher-Seventeen
+          name: Orbit-Launcher-Seventeen-APK
           path: app/build/outputs/apk/debug/app-debug.apk 
